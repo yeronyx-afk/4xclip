@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok integration – 4XClip</title>
+<meta name="description" content="How 4XClip uses Login Kit and the Content Posting API to publish clips to the creator's own TikTok account.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="index.html"><img src="img/icon.png" alt="4XClip logo">4X<span>Clip</span></a>
+ <nav><a href="index.html">Home</a><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a class="on" href="tiktok.html">TikTok integration</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<main class="doc">
+<h1>TikTok integration</h1>
+<p class="meta">How 4XClip connects to TikTok and publishes videos to your account.</p>
+
+<div class="note">4XClip publishes only to the TikTok account that you connect yourself, and only the videos that you approve one by one. It does not read, collect or publish anything else.</div>
+
+<h2>TikTok products and permissions used</h2>
+<table>
+<tr><th>Product / scope</th><th>What 4XClip uses it for</th></tr>
+<tr><td>Login Kit<br><code>user.info.basic</code></td><td>Shows the connected account's display name, username and profile photo in 4XClip so you always know which account will receive the video.</td></tr>
+<tr><td>Content Posting API – Direct Post<br><code>video.publish</code></td><td>Uploads an approved clip from your computer and publishes it to your TikTok account with the caption and settings you chose for that post.</td></tr>
+<tr><td>Content Posting API – Upload<br><code>video.upload</code></td><td>Only used if TikTok reports that your daily posting limit was reached: the clip is sent to your TikTok inbox as a draft, and you finish posting it from the TikTok app.</td></tr>
+</table>
+
+<h2>1. Connecting your TikTok account</h2>
+<ol>
+ <li>In 4XClip, open <b>Settings → Linked accounts</b> and press <b>Link TikTok account</b>.</li>
+ <li>TikTok's own authorization page opens in your web browser. You sign in to TikTok there and review the permissions requested.</li>
+ <li>After you press <b>Authorize</b>, TikTok returns you to 4XClip (on your own computer) and the account appears in the list with its username.</li>
+</ol>
+<p>4XClip never sees your TikTok password. The connection uses TikTok's OAuth 2.0 with PKCE; the access token is stored only on your computer.</p>
+
+<h2>2. Posting a video</h2>
+<p>When you open a clip and select a TikTok account as a destination, 4XClip asks TikTok for the current posting options of that account and shows them before you can approve:</p>
+<ul>
+ <li><b>The account:</b> “This will be posted to TikTok as <i>[display name]</i>” with the username and profile photo.</li>
+ <li><b>Who can see this video:</b> a list with exactly the privacy options that TikTok allows for your account (for example Everyone, Friends, Followers, Only me). There is no pre-selected value; you must choose one for every post.</li>
+ <li><b>Allow others to:</b> Comment, Duet and Stitch. Options that are turned off in your TikTok settings appear disabled.</li>
+ <li><b>Content disclosure:</b> a switch to indicate that the video promotes a brand, product or service, and whether it is your own brand (labeled “Promotional content”) or branded content for a third party (labeled “Paid partnership”). Branded content cannot be set to “Only me”.</li>
+ <li><b>Consent:</b> “By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>” — and, for branded content, TikTok's <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>.</li>
+ <li><b>Preview and caption:</b> the video plays in a phone-sized preview and the full caption is shown and editable.</li>
+</ul>
+<p>The video is uploaded only after you press <b>Save and approve</b>. If a TikTok option has not been chosen, 4XClip does not upload the clip and asks you to complete it.</p>
+<p>After publishing, 4XClip checks the post status with TikTok and shows a link to the video. TikTok may take a few minutes to process a video before it appears on your profile.</p>
+
+<h2>3. What 4XClip does not do</h2>
+<ul>
+ <li>It does not post anything you have not approved.</li>
+ <li>It does not change a post's visibility on its own.</li>
+ <li>It does not add 4XClip watermarks, logos or promotional text to the videos or captions it posts to TikTok.</li>
+ <li>It does not read your messages, followers, likes or other videos.</li>
+ <li>It does not share your TikTok data with anyone; there is no 4XClip server.</li>
+</ul>
+
+<h2>4. Disconnecting</h2>
+<p>Press <b>Unlink</b> next to the TikTok account in <b>Settings → Linked accounts</b>. The stored token is deleted from your computer. You can also remove access from the TikTok app: <i>Profile → Menu → Settings and privacy → Security &amp; permissions → Apps and services permissions</i> (menu names may vary by app version).</p>
+
+<h2>Related documents</h2>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="contact.html">Contact</a></p>
+</main>
+
+<footer><div class="wrap fcols">
+ <div><a class="brand" href="index.html"><img src="img/icon.png" alt="">4X<span>Clip</span></a><p style="max-width:320px">Desktop application for clip creators. Version 1.0 for Windows 10 and 11.</p></div>
+ <div><h4>Product</h4><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="tiktok.html">TikTok integration</a><a href="faq.html">FAQ</a></div>
+ <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="privacy.html#delete">Delete your data</a></div>
+ <div><h4>Contact</h4><a href="contact.html">Contact &amp; support</a><a href="mailto:yeronyx@gmail.com">yeronyx@gmail.com</a></div>
+</div><div class="wrap" style="margin-top:20px">© 2026 4XClip. YouTube, Facebook, Instagram and TikTok are trademarks of their respective owners. 4XClip is not affiliated with or endorsed by them.</div></footer>
+</body>
+</html>
